@@ -1,0 +1,651 @@
+{
+  "info": {
+    "_postman_id": "687b39ae-d33e-4b59-ad2d-67a49eb0f412",
+    "name": "ShopNest-MERN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57461125",
+    "_collection_link": "https://go.postman.co/collection/57461125-687b39ae-d33e-4b59-ad2d-67a49eb0f412?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "AuthRoutes",
+      "item": [
+        {
+          "name": "admin--Get All routes",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhODYwOGUxNzY5YmRiYWQxODk0YjczMyIsImlhdCI6MTc4NzE3MTk5MywiZXhwIjoxNzg3Nzc2NzkzfQ.IGVV8c_USLDVVx56BSfmomEV9xFyp8SxL56c0kv55As",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/auth/users",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register user",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\":\"faizan\",\r\n    \"email\":\"faizans@gmail.com\",\r\n    \"password\":\"2345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/auth/register",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {\n    const res = pm.response.json();\n    pm.environment.set(\"token\", res.token);\n    pm.collectionVariables.set(\"token\", res.token);\n    console.log(\"Token saved to environment:\", res.token ? \"✓\" : \"missing\");\n}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \r\n\"email\": \"admin@example.com\",\r\n\"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/api/auth/login",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "/app",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endpoint}}/",
+              "host": [
+                "{{endpoint}}"
+              ],
+              "path": [
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "product",
+      "item": [
+        {
+          "name": "ADMIN--Create New Product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_03ch}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Laptop",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "High-performance laptop",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "999.99",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Electronics",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/fa194/Downloads/umberto-jXd2FSvcRr8-unsplash.jpg"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/products/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "products",
+                ""
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/products' \\\n--header 'Authorization: Bearer YOUR_ADMIN_JWT_TOKEN' \\\n--form 'name=\"Laptop\"' \\\n--form 'description=\"High-performance laptop\"' \\\n--form 'price=\"999.99\"' \\\n--form 'category=\"Electronics\"' \\\n--form 'stock=\"10\"' \\\n--form 'image=@ \"C:/path/to/product-image.jpg\"'"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin--edit single product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{supabase_service_role_api_key_03ch}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Updated Laptop",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "899.99",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "15",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/products/6a89c512b04bec6c98c39f9a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "products",
+                "6a89c512b04bec6c98c39f9a"
+              ]
+            },
+            "description": "Generated from cURL: curl --location --request PUT \"http://localhost:5000/api/products/PRODUCT_ID\" ^\n--header \"Authorization: Bearer YOUR_ADMIN_JWT_TOKEN\" ^\n--form \"name=Updated Laptop\" ^\n--form \"description=Updated product description\" ^\n--form \"price=899.99\" ^\n--form \"category=Electronics\" ^\n--form \"stock=15\" ^\n--form \"image=@C:/path/to/product-image.jpg\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get All product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/products",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Admin--delete single product",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{supabase_service_role_api_key_03ch}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_ADMIN_JWT_TOKEN"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Updated Laptop",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "899.99",
+                  "type": "text"
+                },
+                {
+                  "key": "stock",
+                  "value": "15",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/products/6a89c512b04bec6c98c39f9a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "products",
+                "6a89c512b04bec6c98c39f9a"
+              ]
+            },
+            "description": "Generated from cURL: curl --location --request PUT \"http://localhost:5000/api/products/PRODUCT_ID\" ^\n--header \"Authorization: Bearer YOUR_ADMIN_JWT_TOKEN\" ^\n--form \"name=Updated Laptop\" ^\n--form \"description=Updated product description\" ^\n--form \"price=899.99\" ^\n--form \"category=Electronics\" ^\n--form \"stock=15\" ^\n--form \"image=@C:/path/to/product-image.jpg\""
+          },
+          "response": []
+        },
+        {
+          "name": "Get one product Copy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/products/6a8f40491f2916cc2e8c900f",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "products",
+                "6a8f40491f2916cc2e8c900f"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "item": [
+        {
+          "name": "ADMIN--All orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/orders' \\\r\n--header 'Authorization: Bearer YOUR_JWT_TOKEN' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "ADMIN--update Order status",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/orders' \\\r\n--header 'Authorization: Bearer YOUR_JWT_TOKEN' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "My Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders/myOrders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "orders",
+                "myOrders"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/orders' \\\r\n--header 'Authorization: Bearer YOUR_JWT_TOKEN' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}'"
+          },
+          "response": []
+        },
+        {
+          "name": "place A Order",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_168t}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "orders"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/orders' \\\r\n--header 'Authorization: Bearer YOUR_JWT_TOKEN' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}'"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "analytics",
+      "item": [
+        {
+          "name": "ADMIN--Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/orders/myOrders",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "orders",
+                "myOrders"
+              ]
+            },
+            "description": "Generated from cURL: curl --location 'http://localhost:5000/api/orders' \\\r\n--header 'Authorization: Bearer YOUR_JWT_TOKEN' \\\r\n--header 'Content-Type: application/json' \\\r\n--data '{\r\n  \"items\": [\r\n    {\r\n      \"productId\": \"64d0f0b8a1234567890abcd1\",\r\n      \"qty\": 1,\r\n      \"price\": 1200\r\n    }\r\n  ],\r\n  \"totalAmount\": 1200,\r\n  \"address\": {\r\n    \"fullName\": \"John Doe\",\r\n    \"street\": \"123 Main Street\",\r\n    \"city\": \"Lahore\",\r\n    \"state\": \"Punjab\",\r\n    \"postalCode\": \"54000\",\r\n    \"country\": \"Pakistan\"\r\n  },\r\n  \"paymentId\": \"PAYMENT_12345\"\r\n}'"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "endpoint",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
